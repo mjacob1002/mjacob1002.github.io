@@ -50,6 +50,28 @@ d-article {
   }
   blockquote {
     border-left: 2px solid var(--global-theme-color) !important;
+
+    // Callout blockquotes (.block-tip etc.) have light backgrounds in both
+    // themes; keep their own text colors instead of the forced global one.
+    @each $kind in tip, warning, danger {
+      &.block-#{$kind} {
+        border-left-color: var(--global-#{$kind}-block) !important;
+        p,
+        li,
+        em,
+        strong {
+          color: var(--global-#{$kind}-block-text) !important;
+        }
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+          color: var(--global-#{$kind}-block-title) !important;
+        }
+      }
+    }
   }
 
   // Style taken from code blocks
