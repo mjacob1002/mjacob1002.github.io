@@ -1,0 +1,117 @@
+/*******************************************************************************
+ * Site refresh: visual polish layered on top of the theme.
+ * Everything here overrides earlier styles; delete the import in
+ * assets/css/main.scss to go back to the previous look.
+ ******************************************************************************/
+
+// Warm paper background in light mode; cards stay white so they lift off it.
+html:not([data-theme="dark"]) {
+  --global-bg-color: #faf8f4;
+  --global-card-bg-color: #ffffff;
+  --global-divider-color: rgba(60, 40, 20, 0.12);
+}
+
+$display-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+$ui-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+$mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+// Name and section headings in the same serif as the body text, so the page
+// reads as one typeface family instead of serif body + sans headings.
+.post-header .post-title,
+.section-heading,
+.post-content h1,
+.post-content h2 {
+  font-family: $display-serif;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.post-header .post-title {
+  font-size: 2.75rem;
+  line-height: 1.1;
+}
+
+.post-header .desc,
+.post-header .desc a {
+  font-family: $mono;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  color: var(--global-text-color-light);
+}
+
+.section-heading {
+  font-size: 1.9rem;
+}
+
+// Social links as small pills directly under the bio.
+.social-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.8rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 999px;
+    background: var(--global-card-bg-color);
+    font-family: $ui-sans;
+    font-size: 0.8rem;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--global-text-color);
+    transition: border-color 0.2s ease, color 0.2s ease;
+
+    i {
+      font-size: 0.85rem;
+      color: var(--global-text-color-light);
+      transition: color 0.2s ease;
+    }
+
+    &:hover {
+      text-decoration: none;
+      color: var(--global-theme-color);
+      border-color: var(--global-theme-color);
+
+      i {
+        color: var(--global-theme-color);
+      }
+    }
+  }
+}
+
+// News: compact monospace dates in a muted color.
+.news table th {
+  font-family: $mono;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--global-text-color-light);
+  white-space: nowrap;
+  width: 6.5rem !important; // overrides the inline 20% width
+  padding-top: 0.45rem;
+}
+
+// Paper buttons: light pills instead of heavy uppercase boxes.
+.publications ol.bibliography li .links a.btn,
+.publications .bibliography li .links a.btn {
+  font-family: $ui-sans;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--global-text-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 999px;
+  padding: 0.1rem 0.75rem;
+  margin: 0 0.3rem 0.3rem 0;
+  background: var(--global-card-bg-color);
+
+  &:hover {
+    color: var(--global-theme-color);
+    border-color: var(--global-theme-color);
+  }
+}
